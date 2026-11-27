@@ -269,7 +269,7 @@ void Gif::write(std::ostream & out, const Image & img, bool invert)
 
     auto saved_images = gif->SavedImages;
 
-    if(auto error_code = EGifSpew(gif); error_code != GIF_OK)
+    if(auto error_code = EGifSpew(gif, NULL); error_code != GIF_OK)
     {
         GifFreeSavedImages(gif);
         EGifCloseFile(gif, nullptr);
